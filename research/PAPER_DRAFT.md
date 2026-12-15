@@ -10,7 +10,7 @@ Food redistribution platforms must coordinate perishable surplus food, recipient
 
 ## 1. Introduction
 
-Food waste and food insecurity coexist while rescue operations face short shelf-life windows, incomplete availability information, and logistical constraints. Information systems can organize offers and recipients, but an operationally useful AI layer must predict *events that are observable*, not simply reproduce hand-coded labels. Published work addresses donation forecasting and fair allocation in hunger relief supply chains [1], and recent food rescue systems apply computational methods to coordination and volunteer feedback [2]. FoodLinkAI addresses a related setting in a role-based donor–NGO–volunteer platform.
+Food waste and food insecurity coexist while rescue operations face short shelf-life windows, incomplete availability information, and logistical constraints. Information systems can organize offers and recipients, but an operationally useful AI layer must predict *events that are observable*, not simply reproduce hand-coded labels. Published work addresses donation forecasting and fair allocation in hunger relief supply chains [1], and more recent work has examined dynamic offer scheduling for time-sensitive food rescue [2]. A systematic review emphasizes the need for robust evaluation and fairness analysis in food-bank AI [3]. FoodLinkAI addresses a related setting in a role-based donor–NGO–volunteer platform.
 
 **Research questions:** (RQ1) How accurately can a model predict QR-verified pickup completion among finalized claims? (RQ2) Does a nonlinear ML or DL model outperform a transparent linear baseline on **previously unseen donors**? (RQ3) Does model-assisted ranking improve verified rescue rates and pickup timeliness over the deterministic platform, without creating access disparities?
 
@@ -83,14 +83,16 @@ Claimed donations are selected by human and platform decisions, so a model train
 
 FoodLinkAI has a functional food donation exchange and heuristic optimization foundations. The proposed research track provides a reproducible supervised benchmark and a plan for prospective evaluation. Whether the system exceeds 90% on any specified metric remains an empirical question; the scientific claim should be tied to measured, independently held-out outcomes and explained operational benefits.
 
-## References (verify final journal formatting)
+## References
 
-[1] N. Sharmile et al., “Predicting and optimizing the fair allocation of donations in hunger relief supply chains,” *International Journal of Forecasting*, DOI: 10.1016/j.ijforecast.2024.06.004 (2024/2025). https://doi.org/10.1016/j.ijforecast.2024.06.004
+[1] N. Sharmile, I. A. Nuamah, L. Davis, F. Samanlioglu, S. Jiang, and C. Crain, “Predicting and optimizing the fair allocation of donations in hunger relief supply chains,” *International Journal of Forecasting*, vol. 41, issue 1, pp. 31–50, January–March 2025. DOI: 10.1016/j.ijforecast.2024.06.004. https://doi.org/10.1016/j.ijforecast.2024.06.004
 
-[2] “RescueLens: LLM-powered triage and action on volunteer feedback for food rescue,” *AI Magazine* (2026), DOI: 10.1002/aaai.70080. https://doi.org/10.1002/aaai.70080
+[2] S. Lee, V. Manshadi, and D. Saban, “Who to Offer, and When: Redesigning Feeding America's Real-Time Donation Tool,” Stanford Graduate School of Business working paper, October 11, 2025. https://www.gsb.stanford.edu/faculty-research/working-papers/who-offer-when-redesigning-feeding-americas-real-time-donation-tool
 
-[3] scikit-learn documentation, “Common pitfalls and recommended practices,” https://scikit-learn.org/stable/common_pitfalls.html
+[3] Y. Yang, R. An, C. Fang, and D. Ferris, “Artificial Intelligence in Food Bank and Pantry Services: A Systematic Review,” *Nutrients*, vol. 17, no. 9, article 1461, 2025. DOI: 10.3390/nu17091461. https://doi.org/10.3390/nu17091461
 
-[4] FoodLinkAI source code, https://github.com/rohan1-alt/FoodLinkAI
+[4] scikit-learn documentation, “Common pitfalls and recommended practices,” https://scikit-learn.org/stable/common_pitfalls.html
+
+[5] FoodLinkAI source code, https://github.com/rohan1-alt/FoodLinkAI
 
 **Next study milestone:** event instrumentation and a permissioned real-world dataset. All claims about model ranking, safety, fairness and verified rescue improvement require experiments, not assumptions.
