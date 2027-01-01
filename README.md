@@ -17,6 +17,77 @@
 
 </div>
 
+## 🌐 Live Demo
+
+<div align="center">
+
+[![Live Demo](https://img.shields.io/badge/🚀_Live_Demo-Vercel-black?style=for-the-badge&logo=vercel)](https://food-link-ai-ten.vercel.app)
+[![API Docs](https://img.shields.io/badge/API_Documentation-FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://foodlinkai-afyz.onrender.com/docs)
+[![Dataset](https://img.shields.io/badge/Dataset-Kaggle-20BEFF?style=for-the-badge&logo=kaggle&logoColor=white)](https://www.kaggle.com/datasets/matthieugimbert/french-bakery-daily-sales)
+
+</div>
+
+| Resource | Link |
+|----------|------|
+| 🌍 Live Web Application | [Launch FoodLinkAI](https://food-link-ai-ten.vercel.app) |
+| ⚡ Backend API | [Render Backend](https://foodlinkai-afyz.onrender.com) |
+| 📚 Interactive API Documentation | [Swagger UI](https://foodlinkai-afyz.onrender.com/docs) |
+| 🩺 API Health Check | [Check Server Status](https://foodlinkai-afyz.onrender.com/health) |
+| 📊 Impact Dashboard | [View Impact](https://food-link-ai-ten.vercel.app/impact) |
+| 🗃️ Original Dataset | [Kaggle Dataset](https://www.kaggle.com/datasets/matthieugimbert/french-bakery-daily-sales) |
+| 📄 Research Paper Draft | [Read Paper](research/Paper.pdf) |
+| 🧠 Trained ML Model | [View Model](ai/models/basket.joblib) |
+| 📈 Performance Metrics | [View Results](research/metrics.json) |
+| 🔬 Training Pipeline | [View Training Code](research/train.py) |
+| 📁 Processed Dataset | [View Dataset](research/daily.csv) |
+| 📋 Model Predictions | [View Predictions](research/predictions.csv) |
+
+> [!NOTE]
+> The backend is hosted on Render and may take approximately
+> 30–50 seconds to respond after periods of inactivity.
+> Please allow the server to wake up before retrying.
+
+---
+
+## ☁️ Deployment Architecture
+
+| Component | Technology | Hosting |
+|-----------|------------|---------|
+| Frontend | React + Vite + Tailwind CSS | [Vercel](https://vercel.com) |
+| Backend | Python + FastAPI | [Render](https://render.com) |
+| Database | PostgreSQL | [Neon](https://neon.tech) |
+| Machine Learning | Scikit-learn | Backend inference |
+| Authentication | OAuth2 + JWT | FastAPI |
+| API Documentation | Swagger UI | [API Docs](https://foodlinkai-afyz.onrender.com/docs) |
+| Version Control | Git | [GitHub](https://github.com/rohan1-alt/FoodLinkAI) |
+| CI/CD | GitHub Actions | [Workflows](https://github.com/rohan1-alt/FoodLinkAI/actions) |
+
+---
+
+## 📊 Research Dataset
+
+FoodLinkAI uses real-world bakery transaction data to train
+and evaluate machine learning models for demand forecasting
+and surplus food reservation.
+
+| Attribute | Details |
+|-----------|---------|
+| Dataset | French Bakery Daily Sales |
+| Author | Matthieu Gimbert |
+| Source | [Kaggle](https://www.kaggle.com/datasets/matthieugimbert/french-bakery-daily-sales) |
+| Original Records | 234,005 |
+| Trading Days | 600 |
+| Data Period | January 2021 – September 2022 |
+| Training Set | 60% |
+| Calibration Set | 20% |
+| Testing Set | 20% |
+| Models | Random Forest and Gradient Boosting |
+
+Real-world sales records are used for model training and
+evaluation. Donation inventory scenarios are simulated
+to study potential improvements in food redistribution.
+
+---
 ---
 
 ## 🥖 At 4 pm, a bakery has 100 loaves left
