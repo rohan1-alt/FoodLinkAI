@@ -35,9 +35,9 @@ function Mission() {
             those who need it most.
           </p>
 
-          <button className="mt-10 bg-emerald-600 text-white px-8 py-4 rounded-full hover:bg-emerald-700 transition shadow-lg">
+          <a href="#how-it-works" className="inline-block mt-10 bg-emerald-600 text-white px-8 py-4 rounded-full hover:bg-emerald-700 transition shadow-lg">
             Learn More
-          </button>
+          </a>
 
         </div>
 
