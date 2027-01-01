@@ -1,62 +1,217 @@
-# FoodLinkAI
+<div align="center">
 
-**Plan a surplus offer before closing. Verify the handoff by pickup code.**
+# 🍽️ FoodLinkAI
 
-Donors estimate a provisional basket, confirm eligible food and post a weighed quantity. NGOs and volunteers claim donations, plan stops and verify collection. The impact dashboard counts completed pickups.
+**Plan a food donation before closing. Verify the pickup when it happens.**
 
-[Study draft](research/Paper.pdf) · [Daily observations](research/daily.csv) · [Evaluation](research/metrics.json) · [Data credits](NOTICE.md)
+[![FoodLinkAI checks](https://github.com/rohan1-alt/FoodLinkAI/actions/workflows/check.yml/badge.svg)](https://github.com/rohan1-alt/FoodLinkAI/actions/workflows/check.yml)
+![Python](https://img.shields.io/badge/Python-3.12-285577?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-006D62?logo=fastapi&logoColor=white)
+![React](https://img.shields.io/badge/React-162B36?logo=react&logoColor=61DAFB)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F4A942?logo=scikitlearn&logoColor=172B36)
+[![MIT](https://img.shields.io/badge/License-MIT-08775D)](LICENSE)
 
-## Start locally
+**[Open the app](https://food-link-ai-ten.vercel.app/) · [Explore the API](https://foodlinkai-afyz.onrender.com/docs) · [Read the study](research/Paper.pdf)**
 
-Use 64-bit Python 3.12. In the extracted FoodLinkAI directory on Windows PowerShell run
+[Try it locally](#quick-start) · [Research results](#research-results) · [Developer guide](#developer-guide)
 
-~~~powershell
+</div>
+
+---
+
+## 🥖 At 4 pm, a bakery has 100 loaves left
+
+A nearby NGO needs at least 10 loaves to justify sending a driver. The bakery still has customers to serve. How much bread can it reasonably offer now?
+
+FoodLinkAI uses sales recorded before 4 pm to estimate what customers will buy later. It adds a buffer based on past forecast errors so the donor can see how much an early promise might cost.
+
+| Expected evening sales | Keep for customers | Provisional offer |
+|:---:|:---:|:---:|
+| **38.6 loaves** | **67 loaves** | **33 loaves** |
+| Model forecast | Forecast plus a buffer, rounded up | 100 in stock − 67 reserved |
+
+The planner also shows **28 loaves on standby**. Those loaves are already inside the 67 reserved. If customers buy only 45, the bakery has 55 left and can offer up to 22 more after checking the food.
+
+> [!NOTE]
+> These are demo inputs. The planner gives the donor an estimate. It never posts a listing, books a driver or determines food safety. The donor confirms the final quantity in kilograms.
+
+## 🤝 From forecast to handoff
+
+```mermaid
+flowchart TD
+    A["Donor enters sales and stock"] --> B["Estimate evening sales and reserve"]
+    B --> C{"Enough for a pickup?"}
+    C -->|Yes| D["Discuss a provisional quantity"]
+    C -->|No| E["Wait for the closing count"]
+    D --> F["Donor checks and weighs eligible food"]
+    E --> F
+    F --> G["Post a listing with location and expiry"]
+    G --> H["NGO or volunteer claims the pickup"]
+    H --> I["Verify the donor code and record the weight"]
+    style B fill:#d1fae5,stroke:#047857,color:#064e3b
+    style I fill:#d1fae5,stroke:#047857,color:#064e3b
+```
+
+| Who | What they can do |
+|---|---|
+| **Donors** | Estimate a bread basket, post weighed food, review suggested recipients and show the pickup code. |
+| **NGOs and volunteers** | Browse available donations, claim food, order pending stops and enter the donor’s code at handoff. |
+| **Community** | View completed pickups and recorded kilograms on the impact dashboard. Meal and carbon equivalents are illustrative estimates. |
+
+The bakery planner is specific to three bread types. Other food donors can use the listing and pickup workflow directly.
+
+## Research results
+
+### Can a flexible basket support more pickups?
+
+An NGO may accept any mix of traditional baguettes, baguettes and banettes. When one type sells faster than expected, another may sell slower. We tested whether adding one buffer to the combined forecast leaves more food available than adding a separate buffer to each product.
+
+**The controlled comparison held the three product models fixed.** In a replay with 80 loaves at 4 pm and a 10-loaf pickup minimum, joint calibration increased qualifying dates from **21 to 56** out of 120.
+
+| Policy | Qualifying dates | Dates with a shortfall among qualifying offers | Loaves pledged |
+|---|---:|---:|---:|
+| Separate buffer per bread type | 21 | 0 | 711 |
+| One buffer on the sum of forecasts | 56 | 0 | 1,506 |
+| Direct forecast of total sales **(app)** | 55 | 0 | 1,476 |
+| Direct forest forecast without a buffer | 104 | 45 | 4,452 |
+
+A shortfall means fewer loaves remained than the donor provisionally offered. At 60 assumed loaves, both the separate and joint policies qualified on 17 dates. The benefit depends on inventory and whether the recipient accepts substitutions.
+
+> [!IMPORTANT]
+> **The sales are real. The inventory and pickup decisions are simulated.** The study does not measure actual food waste prevented, trips completed or meals delivered.
+
+### How well did the forecasts perform?
+
+We aggregated **234,005 transaction lines** from [French Bakery Daily Sales](https://www.kaggle.com/datasets/matthieugimbert/french-bakery-daily-sales) into **600 trading dates** at one bakery. The earliest 360 dates trained the models, the next 120 calibrated the buffers, and the final 120 tested performance.
+
+| Model | Mean absolute error ↓ | R² | Dates when the reserve covered sales | Mean reserve |
+|---|---:|---:|---:|---:|
+| Weekday median | 18.31 loaves | 0.137 | 78.33% | 56.58 |
+| Gradient boosting | **11.68 loaves** | **0.659** | 91.67% | 63.88 |
+| Random forest | 12.58 loaves | 0.557 | **97.50%** | 72.18 |
+
+Gradient boosting reduced average error by **36.2%** against the weekday median. The app uses the more conservative random forest. Its reserve covered observed evening sales on 117 of 120 dates, at the cost of holding back more bread. This choice needs validation at another bakery.
+
+<details>
+<summary><strong>What does the 95.83% accuracy mean?</strong></summary>
+
+A separate classifier predicted whether any of the three breads would sell from 4 pm onward. It correctly classified 115 of 120 dates. A weekday rule tied it. All recorded Sundays had zero evening sales.
+
+For the harder question of whether at least 40 loaves sold, forest accuracy was 73.33% versus 45.00% for the weekday rule. The planner predicts a quantity, so the most relevant measures are error in loaves and reserve coverage.
+
+</details>
+
+[Study PDF](research/Paper.pdf) · [Editable paper](research/Paper.tex) · [Daily data](research/daily.csv) · [Test predictions](research/predictions.csv) · [All metrics](research/metrics.json)
+
+## Quick start
+
+Install **Python 3.12**, **Node.js 24** with npm, and Git. The trained model is included. A fresh clone needs a frontend build once.
+
+```sh
+git clone https://github.com/rohan1-alt/FoodLinkAI.git
+cd FoodLinkAI
+npm --prefix frontend ci
+npm --prefix frontend run build
+```
+
+**Windows PowerShell**
+
+```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe start.py
-~~~
+```
 
-On macOS or Linux run
+<details>
+<summary><strong>macOS and Linux</strong></summary>
 
-~~~sh
+```bash
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python start.py
-~~~
+```
 
-Both archives include the built frontend. Open **http://127.0.0.1:8000** and use **/docs** for the API. The launcher creates a local secret in .env and SQLite tables in dev.db. Keep both private. A source checkout without frontend/dist needs the build below before starting. Only load trusted joblib files.
+</details>
 
-## Try a rescue
+Open **[FoodLinkAI](http://127.0.0.1:8000)** or [local Swagger docs](http://127.0.0.1:8000/docs). On a fresh installation the launcher creates a private `.env` secret and uses SQLite in `dev.db`. Keep both files out of Git.
 
-1. Register a donor. Expand Bakery planner and calculate the example. With 100 loaves, the model reserves 67 for potential sales, leaves 33 as a provisional offer and flags another 28 for recount.
-2. Confirm the recipient accepts the mix. Check product restrictions, weigh eligible stock and post in kg with coordinates and expiry. Only the donor sees the pickup code. Use fictional data for demos.
-3. In a second browser profile register an NGO or volunteer. Save coordinates, claim the listing and review the route. Enter the code at handoff. Visit /impact to check the recorded kilograms. Meal and carbon equivalents are illustrative conversions.
-4. The planner never posts automatically. Donation priority uses remaining time at posting, perishability and weight. It cannot determine food safety.
+### Try the full workflow in two browser profiles
 
-## Reproduce the study
+1. Register a **donor**, open **Bakery planner** and select **Estimate basket**. The default example should show 33 provisional loaves.
+2. Change the pickup minimum from 10 to 40 and recalculate. The planner should suggest waiting for a recount.
+3. Create a separate test listing for **5 kg** with a fictional pickup location and future expiry. Keep the donor code private.
+4. In the second browser profile, register a **volunteer**, set a location, claim the listing and review the route.
+5. Enter the donor code to complete the handoff. Check the [local impact dashboard](http://127.0.0.1:8000/impact) for the change in recorded weight.
 
-From the root with the Python environment activated run
+## Developer guide
 
-~~~sh
+| Component | Implementation |
+|---|---|
+| [Web interface](frontend/src) | React, Vite and Tailwind CSS with role-specific dashboards |
+| [Backend](app/main.py) | FastAPI, Pydantic, SQLAlchemy, SQLite locally and PostgreSQL support |
+| [Basket planner](ai/planner.py) | Random forest regression and a one-sided buffer calibrated on past errors |
+| [Recipient matching](ai/matching.py) | Weighted proximity and claim history, with more emphasis on distance for urgent listings |
+| [Route ordering](ai/routing.py) | Nearest neighbour and 2-opt using geographic distance, without live traffic |
+| [Pickup verification](app/routers/donations.py) | Claimant, code, status and expiry checks before completion |
+
+<details>
+<summary><strong>API reference</strong></summary>
+
+All routes below use the `/api/v1` prefix. Sign in with the OAuth2 form and supply the returned bearer token on protected routes.
+
+| Method | Route | Purpose |
+|---|---|---|
+| POST | `/auth/signup` | Create a donor, NGO or volunteer account |
+| POST | `/auth/login` | Exchange credentials for a token |
+| POST | `/ai/basket` | Estimate the provisional basket for a donor |
+| GET / POST | `/donations/` | Browse active listings or post food |
+| GET | `/donations/my-donations` | Retrieve the donor’s listings and codes |
+| GET | `/ai/donations/{id}/matches` | Rank recipients for the posting donor |
+| PATCH | `/donations/{id}/claim` | Claim available food |
+| GET | `/ai/routes/optimize` | Order pending pickups |
+| PATCH | `/donations/{id}/complete` | Verify the pickup code |
+| GET | `/ai/impact` | Read aggregate pickup statistics |
+
+</details>
+
+<details>
+<summary><strong>Run tests and reproduce the study</strong></summary>
+
+With the virtual environment activated, run these commands in the repository root.
+
+```sh
+python -m pytest -q
+npm --prefix frontend run lint
 python -m research.train
 python -m pytest -q
-~~~
+```
 
-Training replaces ai/models/basket.joblib and the evaluation outputs. Restart the server afterwards. To rebuild daily.csv from the cited mirror first run python research/prepare.py "Bakery sales.csv". Columns before0–2 and after0–2 count traditional baguettes, baguettes and banettes in that order. Missing trading dates are excluded. The raw file has 234,005 rows. The chronological split is 360 training dates, 120 calibration dates and 120 test dates.
+Training reads [daily.csv](research/daily.csv) and replaces `ai/models/basket.joblib`, `research/metrics.json` and `research/predictions.csv`. Restart the API to load the new model. Only load model files from trusted sources.
 
-| Test question | Result | Comparator |
-|---|---:|---:|
-| Any evening bread sales | Forest 95.83% accuracy | Weekday rule 95.83% |
-| At least 40 units sold | Forest 73.33% accuracy | Weekday rule 45.00% |
-| Evening unit forecast | Boosting 11.68 MAE | Weekday median 18.31 |
-| Upper sales reserve | Forest 117/120 covered | Boosting 110/120 |
+To rebuild the daily table, obtain the original CSV from the [credited mirror](NOTICE.md) and run `python research/prepare.py "Bakery sales.csv"` before training. The [preparation script](research/prepare.py) counts positive quantities before and from 16:00 for each bread type.
 
-The planner uses the direct pooled forest. The study also compares item forecasts calibrated individually and jointly. Stock levels of 40, 60 and 80 loaves are scenarios. Actual waste reduction was not measured. Edit research/Paper.md or research/Paper.tex. Use XeLaTeX for the independent LaTeX layout.
+</details>
 
-## Build and operate
+<details>
+<summary><strong>Development and deployment</strong></summary>
 
-Use Node 24 in frontend. Run npm ci, npm run lint and npm run build. Restart Python. For development use npm run dev with the backend on port 8000. VITE_API_URL overrides the API path at build time. Production bundles default to the same origin. Health checks use /health.
+For frontend development, keep the Python server running and use `npm --prefix frontend run dev` in another terminal.
 
-Set a random SECRET_KEY of at least 32 characters, DATABASE_URL and intended CORS origins in app/main.py for a hosted deployment. Optional TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID enable a claim alert to one configured chat. Local tests cover SQLite. Validate PostgreSQL migrations, TLS, access controls, retention, throttling and backup recovery before a public pilot. Registration is self-service. Signed-in users can see pickup coordinates and the leaderboard displays names. Use test records until privacy and verification controls are reviewed.
+| Setting | Purpose |
+|---|---|
+| `VITE_API_URL` | Set at frontend build time for a separate backend, for example `https://foodlinkai-afyz.onrender.com/api/v1`. Production defaults to `/api/v1` on the same origin. |
+| `DATABASE_URL` | Configure the hosted database. The local default is SQLite. |
+| `SECRET_KEY` | Use a private random signing key of at least 32 characters. |
+| `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` | Optional claim alerts to one configured chat. |
 
-When updating an existing installation, retire the old urgency_model.joblib, ai/train_model.py and historical patch and bundle files. Preserve deployment secrets and databases.
+For Vercel, use `frontend` as the project root and `dist` as the output directory. For a separate Python service, install `requirements.txt` from the repository root and run `uvicorn app.main:app --host 0.0.0.0 --port $PORT`. Allow the frontend origin in [app/main.py](app/main.py) and check `/health`.
+
+</details>
+
+## Responsible use
+
+Use fictional details for demonstrations. Signed-in users can see pickup coordinates and the leaderboard displays names. Before a public pilot, review account verification, location visibility, data retention, rate limits and database recovery. A pickup code records a handoff. Food suitability and recipient restrictions still require human checks.
+
+## License and acknowledgements
+
+Project code is available under the [MIT License](LICENSE). See [data credits and terms](NOTICE.md) and [third-party notices](frontend/THIRD_PARTY.txt) before redistributing the research data or model.
