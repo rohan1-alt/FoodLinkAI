@@ -30,9 +30,9 @@ def send_alert(message: str, chat_id: str = None):
     }
 
     try:
-        response = requests.post(url, json=payload)
+        response = requests.post(url, json=payload, timeout=4)
         response.raise_for_status()
         return response.json().get("result", {}).get("message_id")
     except Exception as e:
-        print(f"❌ Failed to send Telegram message: {e}")
+        print("Telegram delivery failed")
         return None

@@ -17,9 +17,9 @@ function HowItWorks() {
     {
       number: "02",
       icon: <BrainCircuit size={38} />,
-      title: "AI Smart Match",
+      title: "Recipient ranking",
       description:
-        "FoodLink AI instantly identifies the nearest NGO using location, urgency, and food availability.",
+        "Donors can compare nearby recipients by distance and pickup history.",
     },
     {
       number: "03",
@@ -31,9 +31,9 @@ function HowItWorks() {
     {
       number: "04",
       icon: <HandHeart size={38} />,
-      title: "Meals Delivered",
+      title: "Pickup Verified",
       description:
-        "Fresh meals are safely delivered to people in need before the food expires.",
+        "A donor code confirms the handoff and updates the pickup record.",
     },
   ];
 

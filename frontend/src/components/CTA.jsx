@@ -15,13 +15,13 @@ function CTA() {
 
         <div className="mt-10 flex justify-center gap-6 flex-wrap">
 
-          <button className="bg-white text-emerald-600 px-8 py-4 rounded-full font-semibold hover:scale-105 transition duration-300">
+          <a href="/register" className="bg-white text-emerald-600 px-8 py-4 rounded-full font-semibold hover:scale-105 transition duration-300">
             Get Started
-          </button>
+          </a>
 
-          <button className="border-2 border-white text-white px-8 py-4 rounded-full font-semibold hover:bg-white hover:text-emerald-600 transition duration-300">
-            Contact Us
-          </button>
+          <a href="/impact" className="border-2 border-white text-white px-8 py-4 rounded-full font-semibold hover:bg-white hover:text-emerald-600 transition duration-300">
+            View Impact
+          </a>
 
         </div>
 

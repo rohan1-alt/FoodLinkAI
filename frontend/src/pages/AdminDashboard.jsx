@@ -48,7 +48,7 @@ export default function AdminDashboard() {
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
               <StatCard
                 icon={Utensils}
-                label="Meals saved"
+                label="Estimated meal equivalents"
                 value={impact?.meals_saved ?? 0}
                 accent="emerald"
               />
@@ -60,7 +60,7 @@ export default function AdminDashboard() {
               />
               <StatCard
                 icon={Leaf}
-                label="kg CO2e avoided"
+                label="Estimated kg CO2e avoided"
                 value={impact?.co2_kg_avoided ?? 0}
                 accent="emerald"
               />

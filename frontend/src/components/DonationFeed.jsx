@@ -16,7 +16,7 @@ export default function DonationFeed({ userLat, userLng, onClaimed }) {
       const data = await api.listAvailableDonations();
       setDonations(data);
     } catch (err) {
-      setError(err.detail || err.message);
+      setError(err.message);
     } finally {
       setLoading(false);
     }
@@ -35,7 +35,7 @@ export default function DonationFeed({ userLat, userLng, onClaimed }) {
       await load();
       onClaimed?.();
     } catch (err) {
-      setError(err.detail || err.message || "Couldn't claim this donation");
+      setError(err.message || "Couldn't claim this donation");
     } finally {
       setClaimingId(null);
     }

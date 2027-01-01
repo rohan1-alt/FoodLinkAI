@@ -5,7 +5,7 @@
 // Falls back to localhost:8000 so `npm run dev` works out of the box
 // against `uvicorn app.main:app` (default port 8000).
 
-const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:8000/api/v1";
+const BASE_URL = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? "http://localhost:8000/api/v1" : "/api/v1");
 
 const TOKEN_KEY = "foodlink_token";
 
@@ -64,6 +64,7 @@ async function request(path, { method = "GET", body, auth = true, form = false }
 }
 
 export const api = {
+  basket: body => request("/ai/basket", {method:"POST",body}),
   // --- Auth ---
   signup: (payload) => request("/auth/signup", { method: "POST", body: payload, auth: false }),
 
@@ -81,7 +82,7 @@ export const api = {
 
   // --- Donations ---
   createDonation: (payload) => request("/donations/", { method: "POST", body: payload }),
-  listAvailableDonations: () => request("/donations/", { auth: false }),
+  listAvailableDonations: () => request("/donations/"),
   listMyDonations: () => request("/donations/my-donations"),
   claimDonation: (donationId) => request(`/donations/${donationId}/claim`, { method: "PATCH" }),
   completePickup: (donationId, pickupCode) =>

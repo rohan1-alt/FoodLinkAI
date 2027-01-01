@@ -9,15 +9,15 @@ function Features() {
   const features = [
     {
       icon: <BrainCircuit size={40} />,
-      title: "AI Smart Matching",
+      title: "Bakery Forecast",
       description:
-        "Automatically connects restaurants with the most suitable NGO based on distance, urgency, and food availability.",
+        "Estimate evening bread sales and set aside a reserve before offering surplus.",
     },
     {
       icon: <MapPinned size={40} />,
-      title: "Live Location Tracking",
+      title: "Pickup Routes",
       description:
-        "Track food donations and volunteer pickups in real time using interactive maps.",
+        "Order pending pickups using saved coordinates.",
     },
     {
       icon: <BarChart3 size={40} />,

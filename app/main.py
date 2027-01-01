@@ -32,7 +32,7 @@ ALLOWED_ORIGINS = [
     "https://food-link-ai-ten.vercel.app",
     "https://food-link-ai-git-main-ro-ro5.vercel.app",
     "https://food-link-pa71ygc8r-ro-ro5.vercel.app",
-    "http://localhost:5173",
+    "http://localhost:5173", "http://127.0.0.1:5173",
 ]
 app.add_middleware(
     CORSMiddleware,
@@ -48,6 +48,29 @@ app.include_router(auth.router)
 app.include_router(ai.router)
 
 
-@app.get("/")
+@app.get("/health")
 async def root():
     return {"message": "FoodLink AI Backend is operational with CORS enabled!"}
+
+from app.routers import basket
+app.include_router(basket.router)
+
+# The optional bundled SPA is served from the same origin as the API.
+from pathlib import Path
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
+dist = Path(__file__).resolve().parents[1]/'frontend/dist'
+if (dist/'index.html').is_file():
+    app.mount('/assets',StaticFiles(directory=dist/'assets'),name='assets')
+
+    @app.get('/favicon.svg', include_in_schema=False)
+    def favicon():
+        return FileResponse(dist/'favicon.svg')
+
+    @app.get('/', include_in_schema=False)
+    @app.get('/login', include_in_schema=False)
+    @app.get('/register', include_in_schema=False)
+    @app.get('/impact', include_in_schema=False)
+    @app.get('/dashboard/{role}', include_in_schema=False)
+    def spa():
+        return FileResponse(dist/'index.html')

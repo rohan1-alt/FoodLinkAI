@@ -1,0 +1,229 @@
+{
+  "any": {
+    "forest": {
+      "accuracy": 0.9583333333333334,
+      "balanced": 0.8863636363636364,
+      "macro_f1": 0.9234596249521623,
+      "matrix": [
+        [
+          17,
+          5
+        ],
+        [
+          0,
+          98
+        ]
+      ]
+    },
+    "weekday": {
+      "accuracy": 0.9583333333333334,
+      "balanced": 0.8863636363636364,
+      "macro_f1": 0.9234596249521623,
+      "matrix": [
+        [
+          17,
+          5
+        ],
+        [
+          0,
+          98
+        ]
+      ]
+    }
+  },
+  "busy": {
+    "forest": {
+      "accuracy": 0.7333333333333333,
+      "balanced": 0.7398190045248869,
+      "macro_f1": 0.7326649958228906,
+      "matrix": [
+        [
+          41,
+          11
+        ],
+        [
+          21,
+          47
+        ]
+      ]
+    },
+    "weekday": {
+      "accuracy": 0.45,
+      "balanced": 0.49660633484162897,
+      "macro_f1": 0.40199335548172754,
+      "matrix": [
+        [
+          44,
+          8
+        ],
+        [
+          58,
+          10
+        ]
+      ]
+    }
+  },
+  "weekday": {
+    "mae": 18.3125,
+    "r2": 0.1368856721088927,
+    "offset": 26.0,
+    "coverage": 0.7833333333333333,
+    "mean_reserve": 56.583333333333336,
+    "misses": 26,
+    "active_mae": 20.627551020408163
+  },
+  "boost": {
+    "mae": 11.684572499926155,
+    "r2": 0.659037202917876,
+    "offset": 22.649415640349496,
+    "coverage": 0.9166666666666666,
+    "mean_reserve": 63.88333333333333,
+    "misses": 10,
+    "active_mae": 12.317451969469799
+  },
+  "forest": {
+    "mae": 12.581879621549094,
+    "r2": 0.556547436136109,
+    "offset": 28.191213682022287,
+    "coverage": 0.975,
+    "mean_reserve": 72.18333333333334,
+    "misses": 3,
+    "active_mae": 12.646419715092968
+  },
+  "joint_reserve": {
+    "coverage": 0.9666666666666667,
+    "mean_reserve": 71.40833333333333
+  },
+  "sum_reserve": {
+    "coverage": 0.9916666666666667,
+    "mean_reserve": 83.03333333333333
+  },
+  "simulation": {
+    "40": {
+      "point": {
+        "days": 21,
+        "short_days": 3,
+        "pledged": 722,
+        "covered": 699
+      },
+      "weekday": {
+        "days": 17,
+        "short_days": 0,
+        "pledged": 238,
+        "covered": 238
+      },
+      "sum": {
+        "days": 0,
+        "short_days": 0,
+        "pledged": 0,
+        "covered": 0
+      },
+      "joint": {
+        "days": 15,
+        "short_days": 0,
+        "pledged": 174,
+        "covered": 174
+      },
+      "boost": {
+        "days": 16,
+        "short_days": 0,
+        "pledged": 247,
+        "covered": 247
+      },
+      "pool": {
+        "days": 17,
+        "short_days": 0,
+        "pledged": 187,
+        "covered": 187
+      }
+    },
+    "60": {
+      "point": {
+        "days": 84,
+        "short_days": 34,
+        "pledged": 2347,
+        "covered": 1996
+      },
+      "weekday": {
+        "days": 17,
+        "short_days": 0,
+        "pledged": 578,
+        "covered": 578
+      },
+      "sum": {
+        "days": 17,
+        "short_days": 0,
+        "pledged": 326,
+        "covered": 326
+      },
+      "joint": {
+        "days": 17,
+        "short_days": 0,
+        "pledged": 527,
+        "covered": 527
+      },
+      "boost": {
+        "days": 20,
+        "short_days": 0,
+        "pledged": 675,
+        "covered": 675
+      },
+      "pool": {
+        "days": 17,
+        "short_days": 0,
+        "pledged": 527,
+        "covered": 527
+      }
+    },
+    "80": {
+      "point": {
+        "days": 104,
+        "short_days": 45,
+        "pledged": 4452,
+        "covered": 3911
+      },
+      "weekday": {
+        "days": 120,
+        "short_days": 26,
+        "pledged": 2810,
+        "covered": 2434
+      },
+      "sum": {
+        "days": 21,
+        "short_days": 0,
+        "pledged": 711,
+        "covered": 711
+      },
+      "joint": {
+        "days": 56,
+        "short_days": 0,
+        "pledged": 1506,
+        "covered": 1506
+      },
+      "boost": {
+        "days": 81,
+        "short_days": 6,
+        "pledged": 2157,
+        "covered": 2097
+      },
+      "pool": {
+        "days": 55,
+        "short_days": 0,
+        "pledged": 1476,
+        "covered": 1476
+      }
+    }
+  },
+  "mae_delta_interval": [
+    -10.62638162662012,
+    -2.044799192036324
+  ],
+  "dates": [
+    "2021-01-02",
+    "2022-01-25",
+    "2022-01-27",
+    "2022-05-31",
+    "2022-06-01",
+    "2022-09-30"
+  ]
+}

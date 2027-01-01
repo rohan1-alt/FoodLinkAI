@@ -8,7 +8,7 @@ from sqlalchemy.orm import declarative_base
 # Automatically load variables from your .env file
 load_dotenv()
 
-DATABASE_URL = os.getenv("DATABASE_URL")
+DATABASE_URL = os.getenv("DATABASE_URL","sqlite+aiosqlite:///./dev.db")
 
 # SQLAlchemy's async engine requires the specific 'postgresql+asyncpg://' prefix.
 # This safely converts standard Neon URLs to the correct format so it doesn't crash.
@@ -27,7 +27,7 @@ if DATABASE_URL:
 UNSUPPORTED_ASYNCPG_PARAMS = {"sslmode", "channel_binding"}
 
 connect_args = {}
-if DATABASE_URL:
+if DATABASE_URL.startswith("postgresql+asyncpg:"):
     parts = urlsplit(DATABASE_URL)
     query_pairs = parse_qsl(parts.query, keep_blank_values=True)
     filtered_pairs = [(k, v) for k, v in query_pairs if k.lower() not in UNSUPPORTED_ASYNCPG_PARAMS]

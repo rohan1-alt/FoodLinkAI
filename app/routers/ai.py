@@ -1,3 +1,4 @@
+from datetime import datetime, timezone
 import sys
 import os
 from typing import List
@@ -43,6 +44,8 @@ async def get_smart_matches(
     if not donation:
         raise HTTPException(status_code=404, detail="Donation not found")
 
+    if current_user.id != donation.donor_id:
+        raise HTTPException(403,"Only the posting donor can view matches")
     # Candidate recipients: NGOs and volunteers with a known location
     recipients_result = await db.execute(
         select(User).where(User.role.in_(["ngo", "volunteer"]))
@@ -119,6 +122,7 @@ async def get_optimized_route(
         .where(
             Claim.claimed_by_user_id == current_user.id,
             Claim.status == "pending",
+            FoodDonation.expiry_at>datetime.now(timezone.utc),
         )
     )
     pending_donations = claims_result.scalars().all()

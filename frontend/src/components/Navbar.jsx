@@ -3,7 +3,7 @@
   function Navbar() {
     return (
       <nav className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-200 shadow-sm">
-        <div className="max-w-7xl mx-auto px-8 py-4 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-3 md:px-8 py-4 flex-wrap gap-2 flex items-center justify-between">
 
           {/* Logo */}
           <Link to="/" className="flex items-center gap-3">
@@ -22,7 +22,7 @@
           </Link>
 
           {/* Navigation */}
-          <ul className="flex items-center gap-8 font-medium text-gray-700">
+          <ul className="hidden lg:flex items-center gap-8 font-medium text-gray-700">
 
             <li>
               <a
@@ -56,7 +56,7 @@
                 href="#contact"
                 className="hover:text-emerald-600 transition"
               >
-                Contact
+                Source
               </a>
             </li>
 

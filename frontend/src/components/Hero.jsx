@@ -6,7 +6,7 @@ function Hero() {
 
         <div>
 
-          <h1 className="text-6xl font-bold leading-tight text-gray-800">
+          <h1 className="text-4xl md:text-6xl font-bold leading-tight text-gray-800">
 
             Save Food.
 
@@ -24,19 +24,19 @@ function Hero() {
 
           </p>
 
-          <div className="mt-8 flex gap-5">
+          <div className="mt-8 flex flex-wrap gap-5">
 
-            <button className="bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-4 rounded-full">
+            <a href="/register" className="bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-4 rounded-full">
 
               Donate Food
 
-            </button>
+            </a>
 
-            <button className="border-2 border-emerald-600 text-emerald-600 px-8 py-4 rounded-full">
+            <a href="/login" className="border-2 border-emerald-600 text-emerald-600 px-8 py-4 rounded-full">
 
               Find Donations
 
-            </button>
+            </a>
 
           </div>
 
@@ -44,7 +44,7 @@ function Hero() {
 
         <div className="flex justify-center">
 
-          <div className="w-96 h-96 rounded-full bg-emerald-500 flex items-center justify-center text-8xl">
+          <div className="w-64 h-64 md:w-96 md:h-96 rounded-full bg-emerald-500 flex items-center justify-center text-8xl">
 
             🍱
 

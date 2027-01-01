@@ -40,7 +40,7 @@ function Register() {
       const user = await register(form);
       navigate(DASHBOARD_BY_ROLE[user?.role] || "/");
     } catch (err) {
-      setError(err.detail || err.message || "Registration failed");
+      setError(err.message || "Registration failed");
     } finally {
       setSubmitting(false);
     }
@@ -107,7 +107,7 @@ function Register() {
           <input
             type="password"
             required
-            minLength={6}
+            minLength={8}
             placeholder="Password"
             value={form.password}
             onChange={(e) => update("password", e.target.value)}

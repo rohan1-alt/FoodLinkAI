@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select
+from datetime import datetime, timezone
+from sqlalchemy import select, update
 from sqlalchemy.orm import selectinload
 from typing import List
 import uuid
@@ -45,18 +46,24 @@ async def create_donation(
 ):
     """
     Create a new food donation securely linked to the logged-in donor's account,
-    automatically calculating an AI-driven urgency score.
+    automatically calculating an rule-based priority score.
     """
-    # 1. Calculate hours to expiry for the AI model
-    time_diff = donation.expiry_at - donation.prepared_at
+    # 1. Calculate hours to expiry for priority
+    if current_user.role!="donor":
+        raise HTTPException(403,"Donor account required")
+    if donation.expiry_at<=donation.prepared_at:
+        raise HTTPException(400,"Invalid preparation window")
+    donation.prepared_at=donation.prepared_at.astimezone(timezone.utc)
+    donation.expiry_at=donation.expiry_at.astimezone(timezone.utc)
+    time_diff = donation.expiry_at - datetime.now(timezone.utc)
     hours_to_expiry = time_diff.total_seconds() / 3600
 
     if hours_to_expiry <= 0:
         raise HTTPException(
-            status_code=400, detail="Expiry time must be after preparation time."
+            status_code=400, detail="Donation already expired."
         )
 
-    # 2. Feed strictly aligned data to the AI Model
+    # 2. Compute priority
     try:
         urgency = predict_urgency(
             hours_to_expiry=hours_to_expiry,
@@ -85,14 +92,14 @@ async def create_donation(
 
 
 @router.get("/", response_model=List[FoodDonationResponse])
-async def get_available_donations(db: AsyncSession = Depends(get_db_session)):
+async def get_available_donations(current_user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db_session)):
     """
-    Fetch all available food donations, sorted by highest AI urgency score first.
+    Fetch all available food donations, sorted by highest priority score first.
     """
     query = (
         select(FoodDonation)
         .options(selectinload(FoodDonation.donor))
-        .where(FoodDonation.status == "available")
+        .where(FoodDonation.status == "available",FoodDonation.expiry_at>datetime.now(timezone.utc))
         .order_by(FoodDonation.urgency_score.desc())  # Highest urgency at the top
     )
 
@@ -159,7 +166,12 @@ async def claim_donation(
         )
 
     # 3. Update the donation status to 'claimed'
-    donation.status = "claimed"
+    changed = await db.execute(update(FoodDonation).where(
+        FoodDonation.id==donation.id, FoodDonation.status=="available",
+        FoodDonation.expiry_at>datetime.now(timezone.utc)
+    ).values(status="claimed").execution_options(synchronize_session=False))
+    if changed.rowcount!=1:
+        raise HTTPException(409,"Already claimed or expired")
 
     # 4. Write the formal record to the new Claims table using claimed_by_user_id
     new_claim = Claim(
@@ -227,14 +239,19 @@ async def complete_pickup(
         )
 
     # 1. Mark the claim + donation as completed
+    changed = await db.execute(update(FoodDonation).where(
+        FoodDonation.id==donation.id, FoodDonation.status=="claimed",
+        FoodDonation.expiry_at>datetime.now(timezone.utc)
+    ).values(status="completed").execution_options(synchronize_session=False))
+    if changed.rowcount!=1:
+        raise HTTPException(409,"Already completed or expired")
     claim.status = "completed"
-    donation.status = "completed"
 
     # 2. Award gamification points based on quantity rescued + urgency
     earned = points_for_pickup(
         quantity_kg=donation.quantity, urgency_score=donation.urgency_score
     )
-    current_user.points = (current_user.points or 0) + earned
+    await db.execute(update(User).where(User.id==current_user.id).values(points=User.points+earned))
 
     await db.commit()
     await db.refresh(claim)

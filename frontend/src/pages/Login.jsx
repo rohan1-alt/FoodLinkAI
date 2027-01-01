@@ -24,7 +24,7 @@ function Login() {
       const user = await login(email, password);
       navigate(DASHBOARD_BY_ROLE[user?.role] || "/");
     } catch (err) {
-      setError(err.detail || err.message || "Login failed");
+      setError(err.message || "Login failed");
     } finally {
       setSubmitting(false);
     }

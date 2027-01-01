@@ -21,7 +21,7 @@ export default function RoutePanel({ refreshKey }) {
       const data = await api.getOptimizedRoute();
       setRoute(data);
     } catch (err) {
-      setError(err.detail || err.message || "Couldn't compute a route");
+      setError(err.message || "Couldn't compute a route");
     } finally {
       setLoading(false);
     }

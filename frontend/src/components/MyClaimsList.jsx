@@ -16,7 +16,7 @@ export default function MyClaimsList({ refreshKey, onCompleted }) {
       const data = await api.myClaims();
       setClaims(data);
     } catch (err) {
-      setError(err.detail || err.message);
+      setError(err.message);
     } finally {
       setLoading(false);
     }
@@ -36,7 +36,7 @@ export default function MyClaimsList({ refreshKey, onCompleted }) {
       await load();
       onCompleted?.();
     } catch (err) {
-      setError(err.detail || err.message || "Pickup code didn't match");
+      setError(err.message || "Pickup code didn't match");
     } finally {
       setSubmittingId(null);
     }

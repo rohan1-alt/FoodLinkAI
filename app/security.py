@@ -5,7 +5,9 @@ import jwt
 
 # Secret key to sign the JWT tokens (Keep this safe!)
 # Set SECRET_KEY as an environment variable in production (Render dashboard).
-SECRET_KEY = os.getenv("SECRET_KEY", "super_secret_hackathon_key_change_me_later")
+SECRET_KEY = os.environ["SECRET_KEY"]
+if len(SECRET_KEY)<32:
+    raise RuntimeError("Set SECRET_KEY to at least 32 random characters")
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60
 
@@ -18,7 +20,9 @@ BCRYPT_MAX_BYTES = 72  # bcrypt silently ignores/errors on longer inputs
 
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
-    password_bytes = plain_password.encode("utf-8")[:BCRYPT_MAX_BYTES]
+    if len(plain_password.encode())>72:
+        return False
+    password_bytes = plain_password.encode()
     return bcrypt.checkpw(password_bytes, hashed_password.encode("utf-8"))
 
 

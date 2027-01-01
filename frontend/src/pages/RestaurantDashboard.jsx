@@ -1,3 +1,4 @@
+import Basket from "../components/Basket";
 import { useEffect, useState } from "react";
 import { Plus, QrCode, Sparkles, X } from "lucide-react";
 import DashboardLayout from "../components/DashboardLayout";
@@ -49,7 +50,7 @@ export default function RestaurantDashboard() {
       const data = await api.listMyDonations();
       setDonations(data);
     } catch (err) {
-      setError(err.detail || err.message);
+      setError(err.message);
     } finally {
       setLoading(false);
     }
@@ -101,7 +102,7 @@ export default function RestaurantDashboard() {
       setQrDonation(donation);
       await loadDonations();
     } catch (err) {
-      setError(err.detail || err.message || "Couldn't create donation");
+      setError(err.message || "Couldn't create donation");
     } finally {
       setSubmitting(false);
     }
@@ -135,6 +136,7 @@ export default function RestaurantDashboard() {
         </button>
       }
     >
+      <Basket />
       {!user?.latitude && (
         <div className="mb-6 bg-amber-50 border border-amber-200 rounded-2xl p-5">
           <p className="text-sm font-semibold text-amber-800 mb-2">
@@ -327,7 +329,7 @@ export default function RestaurantDashboard() {
               {matchesFor === d.id && (
                 <div className="bg-blue-50/60 rounded-xl p-4 mt-1">
                   <p className="text-xs font-semibold text-blue-800 mb-2">
-                    AI-ranked NGOs/volunteers being notified first
+                    Suggested recipients · no messages sent
                   </p>
                   {matchesLoading ? (
                     <p className="text-xs text-blue-600">Ranking candidates...</p>
